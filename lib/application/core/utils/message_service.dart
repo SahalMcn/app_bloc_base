@@ -2,8 +2,8 @@ import 'dart:ui';
 import 'package:flutter_application_1/application/core/theme/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/application/core/theme/colors.dart';
+import 'package:flutter_application_1/application/core/widgets/dropdown_alert.dart';
 import 'package:flutter_application_1/domain/core/di/local_notification_serveice.dart';
-import 'package:flutter_application_1/presentation/core/widgets/dropdown_alert.dart';
 
 enum MessageType { success, error, warning, info }
 
@@ -145,16 +145,16 @@ class MessageService {
         content: Text(
           errorMessage ??
               'Connection timed out. Please check your internet connection and try again.',
-          style: TextStyle().montserrat.s14.montserrat,
+          style: TextStyle().poppins.s14.poppins,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(
               'Cancel',
-              style: TextStyle().montserrat.montserrat.copyWith(
-                color: Colors.grey,
-              ),
+              style: TextStyle().poppins.poppins.copyWith(
+                    color: Colors.grey,
+                  ),
             ),
           ),
           ElevatedButton(
@@ -163,7 +163,7 @@ class MessageService {
               onRetry?.call();
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: ColorResources.darkPurple,
+              backgroundColor: ColorResources.oceanBlue,
             ),
             child: Text('Retry'),
           ),
@@ -242,10 +242,10 @@ class MessageService {
         backgroundColor = ColorResources.red;
         break;
       case MessageType.warning:
-        backgroundColor = ColorResources.orange;
+        backgroundColor = ColorResources.amber;
         break;
       case MessageType.info:
-        backgroundColor = ColorResources.darkPurple;
+        backgroundColor = ColorResources.lemonYellow;
         break;
     }
 
