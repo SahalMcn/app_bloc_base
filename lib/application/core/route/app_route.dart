@@ -1,14 +1,14 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/application/core/utils/logger.dart';
 import 'package:flutter_application_1/presentation/core/app_root.dart';
-import 'package:page_transition/page_transition.dart';
 
 class AppRoute {
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     Logger.logWarning(
       'Route Name: ${settings.name},  Arguments: ${settings.arguments}, ArgumentType: ${settings.arguments.runtimeType}',
     );
-    final arguments = (settings.arguments as Map<String, dynamic>?);
 
     switch (settings.name) {
       case AppRoot.routeName:
@@ -18,12 +18,17 @@ class AppRoute {
   }
 
   static Route<dynamic> pushRoute(RouteSettings settings, Widget screen) {
-    return PageTransition(
+    if (defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS) {
+      return CupertinoPageRoute(
+        settings: settings,
+        builder: (_) => screen,
+      );
+    }
+    
+    return MaterialPageRoute(
       settings: settings,
-      child: screen,
-      curve: Curves.easeIn,
-      duration: const Duration(milliseconds: 400),
-      type: PageTransitionType.rightToLeft,
+      builder: (_) => screen,
     );
   }
 }
