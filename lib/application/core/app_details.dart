@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppDetails {
   static Size screenSize = const Size(0, 0);
+  static const designHeight = 800.0;
   static const designWidth = 360.0;
   static const bundleId = '';
   static const appName = 'GSL Students';
