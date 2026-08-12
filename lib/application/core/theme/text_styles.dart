@@ -10,12 +10,6 @@ const baseHeadingStyle = TextStyle(fontFamily: 'Jost');
 
 final _scaleWidth = AppDetails.screenSize.width / AppDetails.designWidth;
 
-const _premiumTextGradient = LinearGradient(colors: [
-  Color(0xFFFFFFCC),
-  Color(0xFFFFF4B4),
-  Color(0XFFFFD159),
-]);
-
 extension TextStyleX on TextStyle {
   TextStyle get w300 => copyWith(fontWeight: FontWeight.w300);
   TextStyle get w400 => copyWith(fontWeight: FontWeight.w400);
@@ -46,27 +40,20 @@ extension TextStyleX on TextStyle {
   TextStyle get poppins => copyWith(fontFamily: 'Poppins');
   TextStyle get jost => copyWith(fontFamily: 'Jost');
 
-  TextStyle get roseRed => copyWith(color: ColorResources.roseRed);
-  TextStyle get lemonYellow => copyWith(color: ColorResources.lemonYellow);
-  TextStyle get lightYellow => copyWith(color: ColorResources.lightYellow);
-  TextStyle get skyBlue => copyWith(color: ColorResources.skyBlue);
-  TextStyle get white => copyWith(color: ColorResources.white);
-  TextStyle get oceanBlue => copyWith(color: ColorResources.oceanBlue);
-  TextStyle get softGray => copyWith(color: ColorResources.softGray);
-  TextStyle get deepMaroon => copyWith(color: ColorResources.deepMaroon);
-  TextStyle get mauveBrown => copyWith(color: ColorResources.mauveBrown);
-  TextStyle get snowWhite => copyWith(color: ColorResources.snowWhite);
-  TextStyle get red => copyWith(color: ColorResources.red);
-  TextStyle get mintGreen => copyWith(color: ColorResources.mintGreen);
-  TextStyle get lightGray => copyWith(color: ColorResources.lightGray);
-  TextStyle get slateGray => copyWith(color: ColorResources.slateGray);
-  TextStyle get silverGray => copyWith(color: ColorResources.silverGray);
+  TextStyle get primary => copyWith(color: ColorResources.primary);
+  TextStyle get brand => copyWith(color: ColorResources.brand);
   TextStyle get black => copyWith(color: ColorResources.black);
-  TextStyle get grayishPink => copyWith(color: ColorResources.grayishPink);
-  TextStyle get oldBurgundy => copyWith(color: ColorResources.oldBurgundy);
-  TextStyle get fbBlue => copyWith(color: ColorResources.fbBlue);
-  TextStyle get buttonGradientColor2 =>
-      copyWith(color: ColorResources.buttonGradientColor2);
+  TextStyle get dark => copyWith(color: ColorResources.dark);
+  TextStyle get grey1 => copyWith(color: ColorResources.grey1);
+  TextStyle get grey2 => copyWith(color: ColorResources.grey2);
+  TextStyle get grey3 => copyWith(color: ColorResources.grey3);
+  TextStyle get grey4 => copyWith(color: ColorResources.grey4);
+  TextStyle get bg => copyWith(color: ColorResources.bg);
+  TextStyle get white => copyWith(color: ColorResources.white);
+  TextStyle get success => copyWith(color: ColorResources.success);
+  TextStyle get warning => copyWith(color: ColorResources.warning);
+  TextStyle get danger => copyWith(color: ColorResources.danger);
+  TextStyle get blue => copyWith(color: ColorResources.blue);
 }
 
 class ThemeTextStyles {
@@ -76,7 +63,7 @@ class ThemeTextStyles {
 
     switch (themeMode) {
       case AppThemeMode.light:
-        return baseStyle!.deepMaroon;
+        return baseStyle!.dark;
       case AppThemeMode.dark:
         return baseStyle!.white;
     }
@@ -88,9 +75,9 @@ class ThemeTextStyles {
 
     switch (themeMode) {
       case AppThemeMode.light:
-        return baseStyle!.mauveBrown;
+        return baseStyle!.grey1;
       case AppThemeMode.dark:
-        return baseStyle!.slateGray;
+        return baseStyle!.grey2;
     }
   }
 }

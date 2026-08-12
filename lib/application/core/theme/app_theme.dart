@@ -38,18 +38,6 @@ class AppTheme {
           ),
         ),
       );
-  static ThemeData get _premiumTheme => ThemeData(
-        scaffoldBackgroundColor: const Color(0xFF211D1D),
-        textTheme: const TextTheme(
-          bodyMedium: baseTestStyle,
-          headlineSmall: baseHeadingStyle,
-        ),
-        appBarTheme: const AppBarTheme(
-          systemOverlayStyle: SystemUiOverlayStyle(
-            statusBarColor: Colors.transparent,
-          ),
-        ),
-      );
 
   // static PinTheme get defaultPinTheme => PinTheme(
   //       // width: 70,

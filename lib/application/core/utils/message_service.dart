@@ -137,7 +137,7 @@ class MessageService {
       builder: (context) => AlertDialog(
         title: const Row(
           children: [
-            Icon(Icons.wifi_off, color: ColorResources.red, size: 24),
+            Icon(Icons.wifi_off, color: ColorResources.danger, size: 24),
             SizedBox(width: 12),
             Text('Connection Error'),
           ],
@@ -145,14 +145,14 @@ class MessageService {
         content: Text(
           errorMessage ??
               'Connection timed out. Please check your internet connection and try again.',
-          style: TextStyle().poppins.s14.poppins,
+          style: const TextStyle().poppins.s14,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(
               'Cancel',
-              style: TextStyle().poppins.poppins.copyWith(
+              style: const TextStyle().poppins.copyWith(
                     color: Colors.grey,
                   ),
             ),
@@ -163,9 +163,9 @@ class MessageService {
               onRetry?.call();
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: ColorResources.oceanBlue,
+              backgroundColor: ColorResources.blue,
             ),
-            child: Text('Retry'),
+            child: const Text('Retry'),
           ),
         ],
       ),
@@ -236,16 +236,16 @@ class MessageService {
     Color backgroundColor;
     switch (type) {
       case MessageType.success:
-        backgroundColor = ColorResources.mintGreen;
+        backgroundColor = ColorResources.success;
         break;
       case MessageType.error:
-        backgroundColor = ColorResources.red;
+        backgroundColor = ColorResources.danger;
         break;
       case MessageType.warning:
-        backgroundColor = ColorResources.amber;
+        backgroundColor = ColorResources.warning;
         break;
       case MessageType.info:
-        backgroundColor = ColorResources.lemonYellow;
+        backgroundColor = ColorResources.blue;
         break;
     }
 

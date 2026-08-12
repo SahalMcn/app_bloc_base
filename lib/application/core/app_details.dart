@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class AppDetails {
   static Size screenSize = const Size(0, 0);
   static const designWidth = 360.0;
-  static const bundleId = 'com.gsl.students';
+  static const bundleId = '';
   static const appName = 'GSL Students';
   static final globalNavigatorKey = GlobalKey<NavigatorState>();
   static const tokenKey = 'auth';

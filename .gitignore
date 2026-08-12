@@ -10,6 +10,10 @@
 .svn/
 migrate_working_dir/
 
+.env
+.env.local
+.env.test
+
 # IntelliJ related
 *.iml
 *.ipr

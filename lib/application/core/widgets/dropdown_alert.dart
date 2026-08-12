@@ -88,13 +88,13 @@ class _DropdownAlertState extends State<DropdownAlert>
   Color _getBackgroundColor(AlertType type) {
     switch (type) {
       case AlertType.success:
-        return ColorResources.mintGreen;
+        return ColorResources.success;
       case AlertType.error:
-        return ColorResources.red;
+        return ColorResources.danger;
       case AlertType.warning:
-        return ColorResources.amber;
+        return ColorResources.warning;
       case AlertType.info:
-        return ColorResources.lemonYellow;
+        return ColorResources.blue;
     }
   }
 

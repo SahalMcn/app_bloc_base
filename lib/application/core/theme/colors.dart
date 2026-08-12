@@ -3,36 +3,28 @@
 import 'package:flutter/material.dart';
 
 class ColorResources {
-  static const roseRed = Color(0xFFE6446E);
-  static const lightYellow = Color(0xFFFFF170);
-  static const lemonYellow = Color(0xFFFAE83E);
-  static const skyBlue = Color(0xFF9FE2FF);
-  static const white = Color(0xFFFFFFFF);
-  static const oceanBlue = Color(0xFF4A90E2);
-  static const darkBlue = Color(0xFF2E2074);
-  static const softGray = Color(0xFFD5CFD0);
-  static const deepMaroon = Color(0xFF2E0E16);
-  static const mauveBrown = Color(0xFF583E45);
-  static const snowWhite = Color(0xFFFAFAFA);
-  static const red = Color(0xFFFF5050);
-  static const mintGreen = Color(0xFF29DF72);
-  static const lightGray = Color(0xFFF5F5F5);
-  static const slateGray = Color(0xFF616473);
-  static const silverGray = Color(0xFFCACACA);
-  static const transparent = Colors.transparent;
-  static const black = Color(0xFF2E0E16);
-  static const pureBlack = Color(0xFF000000);
-  static const fbBlue = Color(0xFF3B5998);
-  static const paradisePink = Color(0xFFE6446E);
-  static const grayishPink = Color(0xFFD5CFD0);
-  static const oldBurgundy = Color(0xFF583E45);
-  static const watermelonPink = Color(0xFFF05C83);
-  static const shadowBlue = Color(0xFF6D53F4);
-  static const pastelPink = Color(0xFFFFC3D3);
-  static const buttonGradientColor1 = Color(0xFFFF80A1);
-  static const buttonGradientColor2 = Color(0xFFE6446E);
-  static const amber = Color(0xFFFFBD00);
-  static const whiteSmoke = Color(0xFFF5F5F5);
-  static const grayBlue = Color(0xFF2A2C38);
+  ColorResources._();
 
+  // Brand
+  static const Color primary = Color(0xFFFF6813);
+  static const Color brand = Color(0xFFF89E77);
+
+  // Neutrals
+  static const Color black = Color(0xFF000000);
+  static const Color dark = Color(0xFF131212);
+  static const Color grey1 = Color(0xFF677781);
+  static const Color grey2 = Color(0xFFABB4B9);
+  static const Color grey3 = Color(0xFFCED4DA);
+  static const Color grey4 = Color(0xFFE3EAF0);
+  static const Color bg = Color(0xFFF5F5F5);
+  static const Color white = Color(0xFFFFFFFF);
+
+  // Status
+  static const Color success = Color(0xFF00C77F);
+  static const Color warning = Color(0xFFFFBE5E);
+  static const Color danger = Color(0xFFFF3E44);
+  static const Color blue = Color(0xFF0091FF);
+
+  // Utility
+  static const Color transparent = Colors.transparent;
 }

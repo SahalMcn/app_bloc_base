@@ -41,7 +41,6 @@ dependencies:
   dartz: ^0.10.1
   injectable: ^2.5.0
   freezed_annotation: ^2.4.4
-  equatable: ^2.0.7
   dio: ^5.7.0
   flutter_local_notifications: ^18.0.1
   get_it: ^8.0.3
@@ -54,6 +53,8 @@ dependencies:
   gap: ^3.0.1
   rxdart: ^0.28.0
   pretty_dio_logger: ^1.4.0
+  flutter_displaymode: ^0.7.0
+  flutter_launcher_icons: ^0.14.4
 
 dev_dependencies:
   flutter_test:
@@ -69,6 +70,12 @@ dev_dependencies:
 flutter:
 
   uses-material-design: true
+
+  assets:
+    - .env
+    - assets/images/svgs/
+    - assets/images/pngs/
+    - assets/images/webp/
 
   fonts:
     - family: Poppins
