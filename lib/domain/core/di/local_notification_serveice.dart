@@ -5,7 +5,7 @@ class LocalNotification {
   static final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
   static bool isFlutterLocalNotificationsInitialized = false;
-  static int _notificationId = 0;
+  static final int _notificationId = 0;
 
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
     'high_importance_channel', // id
@@ -31,7 +31,8 @@ class LocalNotification {
     try {
       await flutterLocalNotificationsPlugin
           .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>()
+            AndroidFlutterLocalNotificationsPlugin
+          >()
           ?.createNotificationChannel(_channel);
 
       const AndroidInitializationSettings initializationSettingsAndroid =
@@ -39,19 +40,21 @@ class LocalNotification {
 
       const DarwinInitializationSettings initializationSettingsIOS =
           DarwinInitializationSettings(
-        requestAlertPermission: true,
-        requestBadgePermission: true,
-        requestSoundPermission: true,
-        // onDidReceiveLocalNotification: onDidReceiveLocalNotification,
-      );
+            requestAlertPermission: true,
+            requestBadgePermission: true,
+            requestSoundPermission: true,
+            // onDidReceiveLocalNotification: onDidReceiveLocalNotification,
+          );
 
       const InitializationSettings initializationSettings =
           InitializationSettings(
-        android: initializationSettingsAndroid,
-        iOS: initializationSettingsIOS,
-      );
+            android: initializationSettingsAndroid,
+            iOS: initializationSettingsIOS,
+          );
 
-      await flutterLocalNotificationsPlugin.initialize(initializationSettings);
+      await flutterLocalNotificationsPlugin.initialize(
+        settings: initializationSettings,
+      );
       isFlutterLocalNotificationsInitialized = true;
     } catch (e) {
       // Handle initialization error
@@ -76,22 +79,23 @@ class LocalNotification {
   }) async {
     const AndroidNotificationDetails androidNotificationDetails =
         AndroidNotificationDetails(
-      'simple-notification',
-      'Simple Notification',
-      importance: Importance.max,
-      priority: Priority.high,
-      ticker: 'ticker',
-    );
+          'simple-notification',
+          'Simple Notification',
+          importance: Importance.max,
+          priority: Priority.high,
+          ticker: 'ticker',
+        );
 
-    const NotificationDetails notificationDetails =
-        NotificationDetails(android: androidNotificationDetails);
+    const NotificationDetails notificationDetails = NotificationDetails(
+      android: androidNotificationDetails,
+    );
 
     try {
       await flutterLocalNotificationsPlugin.show(
-        _notificationId++,
-        title,
-        body,
-        notificationDetails,
+        id: _notificationId,
+        title: title,
+        body: body,
+        notificationDetails: notificationDetails,
       );
     } catch (e) {
       // Handle notification display error
@@ -108,33 +112,35 @@ class LocalNotification {
   }) async {
     AndroidNotificationDetails androidNotificationDetails =
         AndroidNotificationDetails(
-            'download_progress_channel', // Channel ID
-            'Download Progress Notifications',
-            importance: Importance.max,
-            priority: Priority.high,
-            showProgress: true,
-            maxProgress: total,
-            channelDescription: 'Notifications for download progress',
-            progress: progress);
+          'download_progress_channel', // Channel ID
+          'Download Progress Notifications',
+          importance: Importance.max,
+          priority: Priority.high,
+          showProgress: true,
+          maxProgress: total,
+          channelDescription: 'Notifications for download progress',
+          progress: progress,
+        );
 
-    final NotificationDetails notificationDetails =
-        NotificationDetails(android: androidNotificationDetails);
+    final NotificationDetails notificationDetails = NotificationDetails(
+      android: androidNotificationDetails,
+    );
 
     try {
       await flutterLocalNotificationsPlugin.show(
-        _notificationId,
-        title,
-        body,
-        notificationDetails,
+        id: _notificationId,
+        title: title,
+        body: body,
+        notificationDetails: notificationDetails,
         payload: 'progress_payload',
       );
 
       // Update the notification with progress
       await flutterLocalNotificationsPlugin.show(
-        _notificationId,
-        title,
-        body,
-        notificationDetails,
+        id: _notificationId,
+        title: title,
+        body: body,
+        notificationDetails: notificationDetails,
       );
     } catch (e) {
       // Handle notification display error
